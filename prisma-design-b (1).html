@@ -1,0 +1,1723 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PRISMA - SAKIP BPS Sumbawa</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: #f5f7fa;
+            color: #2c3e50;
+        }
+
+        /* Header */
+        header {
+            background: white;
+            padding: 1.5rem 3rem;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo-section {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .logo {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, #2c5282, #4299e1);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+
+        .logo-text h1 {
+            font-size: 1.8rem;
+            color: #2c5282;
+            font-weight: 700;
+        }
+
+        .logo-text p {
+            font-size: 0.75rem;
+            color: #718096;
+            margin-top: -3px;
+        }
+
+        .year-badge {
+            background: linear-gradient(135deg, #f6ad55, #ed8936);
+            color: white;
+            padding: 0.5rem 1.5rem;
+            border-radius: 20px;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        /* Container */
+        .container {
+            display: flex;
+            min-height: calc(100vh - 90px);
+        }
+
+        /* Sidebar */
+        .sidebar {
+            width: 280px;
+            background: white;
+            box-shadow: 2px 0 10px rgba(0,0,0,0.05);
+            overflow-y: auto;
+        }
+
+        .sidebar-header {
+            padding: 2rem 1.5rem 1rem;
+            border-bottom: 2px solid #e2e8f0;
+        }
+
+        .sidebar-header h2 {
+            font-size: 1.3rem;
+            color: #2c5282;
+            margin-bottom: 0.3rem;
+        }
+
+        .sidebar-header p {
+            font-size: 0.8rem;
+            color: #718096;
+        }
+
+        .menu-list {
+            padding: 1rem 0;
+        }
+
+        .menu-item {
+            margin-bottom: 0.3rem;
+        }
+
+        .menu-link {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 0.9rem 1.5rem;
+            color: #4a5568;
+            cursor: pointer;
+            transition: all 0.2s;
+            text-decoration: none;
+        }
+
+        .menu-link:hover {
+            background: #edf2f7;
+        }
+
+        .menu-link.active {
+            background: #4299e1;
+            color: white;
+        }
+
+        .menu-link.has-dropdown.active {
+            background: #3182ce;
+        }
+
+        .menu-icon {
+            width: 38px;
+            height: 38px;
+            background: #e2e8f0;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.3rem;
+            flex-shrink: 0;
+        }
+
+        .menu-link.active .menu-icon {
+            background: white;
+        }
+
+        .menu-text h3 {
+            font-size: 0.95rem;
+            font-weight: 600;
+            margin-bottom: 0.1rem;
+        }
+
+        .menu-text p {
+            font-size: 0.7rem;
+            opacity: 0.8;
+        }
+
+        .menu-arrow {
+            margin-left: auto;
+            font-size: 0.8rem;
+            transition: transform 0.3s;
+        }
+
+        .menu-item.open .menu-arrow {
+            transform: rotate(90deg);
+        }
+
+        /* Submenu */
+        .submenu {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease;
+            background: #f7fafc;
+        }
+
+        .menu-item.open .submenu {
+            max-height: 400px;
+        }
+
+        .submenu-item {
+            padding: 0.7rem 1.5rem 0.7rem 4.5rem;
+            color: #4a5568;
+            cursor: pointer;
+            font-size: 0.9rem;
+            transition: all 0.2s;
+        }
+
+        .submenu-item:hover {
+            background: #e2e8f0;
+            padding-left: 5rem;
+        }
+
+        .submenu-item.active {
+            background: #bee3f8;
+            color: #2c5282;
+            font-weight: 600;
+            border-left: 3px solid #4299e1;
+        }
+
+        /* Main Content */
+        .main-content {
+            flex: 1;
+            padding: 2.5rem 3rem;
+            overflow-y: auto;
+        }
+
+        /* Page Header */
+        .page-header {
+            margin-bottom: 2rem;
+        }
+
+        .page-banner {
+            width: 100%;
+            height: 250px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 20px;
+            margin-bottom: 2rem;
+            overflow: hidden;
+        }
+
+        .page-banner img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .page-title {
+            font-size: 2.5rem;
+            color: #2c5282;
+            margin-bottom: 0.5rem;
+            font-weight: 700;
+        }
+
+        .page-title .highlight {
+            background: linear-gradient(135deg, #ed8936, #f6ad55);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .page-description {
+            font-size: 1rem;
+            color: #718096;
+            line-height: 1.6;
+            margin-bottom: 2rem;
+            padding-bottom: 2rem;
+            border-bottom: 2px solid #e2e8f0;
+        }
+
+        /* Section Title */
+        .section-title {
+            font-size: 1.4rem;
+            color: #2c5282;
+            margin: 2.5rem 0 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+        }
+
+        .section-title::before {
+            content: '';
+            width: 4px;
+            height: 28px;
+            background: linear-gradient(180deg, #ed8936, #f6ad55);
+            border-radius: 2px;
+        }
+
+        /* Document Grid */
+        .doc-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .doc-card {
+            background: white;
+            border-radius: 16px;
+            padding: 1.8rem;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+            display: flex;
+            align-items: flex-start;
+            gap: 1.2rem;
+            transition: all 0.3s;
+            text-decoration: none;
+            color: inherit;
+            border: 2px solid transparent;
+        }
+
+        .doc-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 24px rgba(0,0,0,0.12);
+            border-color: #4299e1;
+        }
+
+        .doc-icon-wrapper {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, #e2e8f0, #cbd5e0);
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            flex-shrink: 0;
+            transition: all 0.3s;
+        }
+
+        .doc-card:hover .doc-icon-wrapper {
+            background: linear-gradient(135deg, #4299e1, #3182ce);
+            transform: scale(1.1);
+        }
+
+        .doc-content h3 {
+            font-size: 1.05rem;
+            color: #2c5282;
+            margin-bottom: 0.4rem;
+            font-weight: 600;
+        }
+
+        .doc-content p {
+            font-size: 0.85rem;
+            color: #718096;
+            line-height: 1.5;
+        }
+
+        /* Home Page */
+        .hero {
+            text-align: center;
+            padding: 3rem 0;
+        }
+
+        .hero-image {
+            width: 100%;
+            max-width: 800px;
+            height: 350px;
+            margin: 0 auto 2.5rem;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+        }
+
+        .hero-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            color: #2c5282;
+            margin-bottom: 1rem;
+            font-weight: 700;
+        }
+
+        .hero .highlight {
+            background: linear-gradient(135deg, #ed8936, #f6ad55);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero p {
+            font-size: 1.1rem;
+            color: #718096;
+            max-width: 700px;
+            margin: 0 auto;
+            line-height: 1.8;
+        }
+
+        /* Stats */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 2rem;
+            margin: 3rem 0;
+        }
+
+        .stat-card {
+            background: linear-gradient(135deg, #4299e1, #3182ce);
+            color: white;
+            padding: 2.5rem 2rem;
+            border-radius: 20px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(66, 153, 225, 0.3);
+            transition: transform 0.3s;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-8px);
+        }
+
+        .stat-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .stat-number {
+            font-size: 2.8rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-label {
+            font-size: 0.9rem;
+            opacity: 0.9;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        /* Info Box */
+        .info-box {
+            background: linear-gradient(135deg, #e6fffa, #f0fff4);
+            padding: 2rem;
+            border-radius: 16px;
+            margin-top: 2rem;
+            border-left: 4px solid #48bb78;
+        }
+
+        .info-box h3 {
+            color: #2c5282;
+            margin-bottom: 1rem;
+            font-size: 1.2rem;
+        }
+
+        .info-box p {
+            color: #4a5568;
+            line-height: 1.8;
+        }
+
+        /* Content Pages */
+        .content-page {
+            display: none;
+        }
+
+        .content-page.active {
+            display: block;
+            animation: fadeIn 0.4s ease;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(15px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Responsive */
+        @media (max-width: 1200px) {
+            .doc-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                flex-direction: column;
+            }
+
+            .sidebar {
+                width: 100%;
+            }
+
+            .doc-grid,
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .main-content {
+                padding: 1.5rem;
+            }
+
+            header {
+                padding: 1rem 1.5rem;
+            }
+
+            .page-title {
+                font-size: 2rem;
+            }
+        }
+
+        /* Scrollbar */
+        .sidebar::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        .sidebar::-webkit-scrollbar-thumb {
+            background: #cbd5e0;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="logo-section">
+            <div class="logo">P</div>
+            <div class="logo-text">
+                <h1>PRISMA</h1>
+                <p>Portal Reformasi Integritas SAKIP dan Manajemen Akuntabilitas</p>
+            </div>
+        </div>
+        <div class="year-badge">Tahun 2026</div>
+    </header>
+
+    <div class="container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <h2>Menu Dokumen</h2>
+                <p>BPS Kabupaten Sumbawa</p>
+            </div>
+
+            <div class="menu-list">
+                <!-- Beranda -->
+                <div class="menu-item">
+                    <div class="menu-link active" onclick="showHome()">
+                        <div class="menu-icon">🏠</div>
+                        <div class="menu-text">
+                            <h3>Beranda</h3>
+                            <p>Halaman Utama</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- FRA & KKPK -->
+                <div class="menu-item">
+                    <div class="menu-link has-dropdown" onclick="toggleSubmenu(this)">
+                        <div class="menu-icon">📊</div>
+                        <div class="menu-text">
+                            <h3>FRA & KKPK</h3>
+                            <p>Formulir Rencana Aksi</p>
+                        </div>
+                        <span class="menu-arrow">▶</span>
+                    </div>
+                    <div class="submenu">
+                        <div class="submenu-item" onclick="showPage('fra-tw1')">Triwulan I</div>
+                        <div class="submenu-item" onclick="showPage('fra-tw2')">Triwulan II</div>
+                        <div class="submenu-item" onclick="showPage('fra-tw3')">Triwulan III</div>
+                        <div class="submenu-item" onclick="showPage('fra-tw4')">Triwulan IV</div>
+                    </div>
+                </div>
+
+                <!-- ESR -->
+                <div class="menu-item">
+                    <a href="LINK_ESR" target="_blank" class="menu-link">
+                        <div class="menu-icon">🔍</div>
+                        <div class="menu-text">
+                            <h3>ESR</h3>
+                            <p>Evaluasi Sistem Review</p>
+                        </div>
+                    </a>
+                </div>
+
+                <!-- Capaian Kinerja -->
+                <div class="menu-item">
+                    <div class="menu-link has-dropdown" onclick="toggleSubmenu(this)">
+                        <div class="menu-icon">🎗️</div>
+                        <div class="menu-text">
+                            <h3>Capaian Kinerja</h3>
+                            <p>Laporan Pencapaian</p>
+                        </div>
+                        <span class="menu-arrow">▶</span>
+                    </div>
+                    <div class="submenu">
+                        <div class="submenu-item" onclick="showPage('capaian-tw1')">Triwulan I</div>
+                        <div class="submenu-item" onclick="showPage('capaian-tw2')">Triwulan II</div>
+                        <div class="submenu-item" onclick="showPage('capaian-tw3')">Triwulan III</div>
+                        <div class="submenu-item" onclick="showPage('capaian-tw4')">Triwulan IV</div>
+                    </div>
+                </div>
+
+                <!-- Perjanjian Kinerja -->
+                <div class="menu-item">
+                    <div class="menu-link has-dropdown" onclick="toggleSubmenu(this)">
+                        <div class="menu-icon">📝</div>
+                        <div class="menu-text">
+                            <h3>Perjanjian Kinerja</h3>
+                            <p>Dokumen Komitmen</p>
+                        </div>
+                        <span class="menu-arrow">▶</span>
+                    </div>
+                    <div class="submenu">
+                        <div class="submenu-item" onclick="showPage('pk-2024')">Tahun 2024</div>
+                        <div class="submenu-item" onclick="showPage('pk-2025')">Tahun 2025</div>
+                        <div class="submenu-item" onclick="showPage('pk-2026')">Tahun 2026</div>
+                    </div>
+                </div>
+
+                <!-- Renstra -->
+                <div class="menu-item">
+                    <div class="menu-link has-dropdown" onclick="toggleSubmenu(this)">
+                        <div class="menu-icon">🌱</div>
+                        <div class="menu-text">
+                            <h3>Renstra</h3>
+                            <p>Rencana Strategis</p>
+                        </div>
+                        <span class="menu-arrow">▶</span>
+                    </div>
+                    <div class="submenu">
+                        <div class="submenu-item" onclick="showPage('renstra-2020')">Renstra 2020-2024</div>
+                        <div class="submenu-item" onclick="showPage('renstra-2025')">Renstra 2025-2029</div>
+                    </div>
+                </div>
+
+                <!-- LAKIN -->
+                <div class="menu-item">
+                    <div class="menu-link has-dropdown" onclick="toggleSubmenu(this)">
+                        <div class="menu-icon">⚒️</div>
+                        <div class="menu-text">
+                            <h3>LAKIN</h3>
+                            <p>Laporan Akuntabilitas</p>
+                        </div>
+                        <span class="menu-arrow">▶</span>
+                    </div>
+                    <div class="submenu">
+                        <div class="submenu-item" onclick="showPage('lakin-2023')">LAKIN 2023</div>
+                        <div class="submenu-item" onclick="showPage('lakin-2024')">LAKIN 2024</div>
+                        <div class="submenu-item" onclick="showPage('lakin-2025')">LAKIN 2025</div>
+                        <div class="submenu-item" onclick="showPage('lakin-2026')">LAKIN 2026</div>
+                    </div>
+                </div>
+
+                <!-- KK Anggaran -->
+                <div class="menu-item">
+                    <div class="menu-link has-dropdown" onclick="toggleSubmenu(this)">
+                        <div class="menu-icon">💰</div>
+                        <div class="menu-text">
+                            <h3>KK Anggaran</h3>
+                            <p>Kartu Kendali</p>
+                        </div>
+                        <span class="menu-arrow">▶</span>
+                    </div>
+                    <div class="submenu">
+                        <div class="submenu-item" onclick="showPage('anggaran-tw1')">Triwulan I</div>
+                        <div class="submenu-item" onclick="showPage('anggaran-tw2')">Triwulan II</div>
+                        <div class="submenu-item" onclick="showPage('anggaran-tw3')">Triwulan III</div>
+                        <div class="submenu-item" onclick="showPage('anggaran-tw4')">Triwulan IV</div>
+                    </div>
+                </div>
+
+                <!-- Materi & Panduan -->
+                <div class="menu-item">
+                    <a href="LINK_MATERI" target="_blank" class="menu-link">
+                        <div class="menu-icon">✨</div>
+                        <div class="menu-text">
+                            <h3>Materi & Panduan</h3>
+                            <p>Referensi SAKIP</p>
+                        </div>
+                    </a>
+                </div>
+
+                <!-- SINERGI -->
+                <div class="menu-item">
+                    <a href="LINK_SINERGI" target="_blank" class="menu-link">
+                        <div class="menu-icon">🤝</div>
+                        <div class="menu-text">
+                            <h3>SINERGI</h3>
+                            <p>Kolaborasi Unit</p>
+                        </div>
+                    </a>
+                </div>
+
+                <!-- Arsip -->
+                <div class="menu-item">
+                    <a href="LINK_ARSIP" target="_blank" class="menu-link">
+                        <div class="menu-icon">📚</div>
+                        <div class="menu-text">
+                            <h3>Arsip Dokumen</h3>
+                            <p>Periode Sebelumnya</p>
+                        </div>
+                    </a>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- HOME PAGE -->
+            <div id="page-home" class="content-page active">
+                <div class="hero">
+                    <div class="hero-image">
+                        <img src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?w=800&q=80" alt="SAKIP BPS">
+                    </div>
+                    <h1>Portal <span class="highlight">SAKIP</span><br>BPS Kabupaten Sumbawa</h1>
+                    <p>
+                        Mewujudkan Transparansi dan Akuntabilitas Kinerja Melalui Sistem Manajemen 
+                        yang Terintegrasi pada Era Digital dan Pelayanan Publik Berkualitas
+                    </p>
+                </div>
+
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon">📈</div>
+                        <div class="stat-number">2026</div>
+                        <div class="stat-label">Tahun Aktif</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">🎯</div>
+                        <div class="stat-number">100%</div>
+                        <div class="stat-label">Akuntabilitas</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">⭐</div>
+                        <div class="stat-number">A</div>
+                        <div class="stat-label">Target Predikat</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">📁</div>
+                        <div class="stat-number">10</div>
+                        <div class="stat-label">Kategori Dokumen</div>
+                    </div>
+                </div>
+
+                <div class="info-box">
+                    <h3>📌 Tentang PRISMA</h3>
+                    <p>
+                        <strong>PRISMA (Portal Reformasi Integritas SAKIP dan Manajemen Akuntabilitas)</strong> 
+                        adalah platform terintegrasi yang dirancang untuk memberikan akses mudah dan transparan 
+                        terhadap seluruh dokumen Sistem Akuntabilitas Kinerja Instansi Pemerintah (SAKIP) 
+                        BPS Kabupaten Sumbawa.
+                    </p>
+                </div>
+
+                <div class="info-box" style="margin-top: 2rem;">
+                    <h3>🚀 Cara Menggunakan Portal</h3>
+                    <p>
+                        <strong>1.</strong> Pilih menu dokumen dari sidebar<br>
+                        <strong>2.</strong> Klik menu untuk membuka dropdown periode/triwulan<br>
+                        <strong>3.</strong> Pilih periode yang ingin diakses<br>
+                        <strong>4.</strong> Detail dokumen muncul di area tengah<br>
+                        <strong>5.</strong> Klik card dokumen untuk membuka di tab baru
+                    </p>
+                </div>
+            </div>
+
+            <!-- FRA TW1 -->
+            <div id="page-fra-tw1" class="content-page">
+                <div class="page-header">
+                    <div class="page-banner">
+                        <img src="https://images.unsplash.com/photo-1553877522-43269d4ea984?w=1200&q=80" alt="FRA">
+                    </div>
+                    <h1 class="page-title">FRA & <span class="highlight">KKPK</span></h1>
+                    <p class="page-description">Formulir Rencana Aksi dan Kartu Kendali Pencapaian Kinerja - Monitoring pencapaian target strategis per triwulan dengan dokumentasi lengkap</p>
+                </div>
+
+                <h2 class="section-title">📅 Triwulan I (Januari - Maret 2026)</h2>
+
+                <div class="doc-grid">
+                    <a href="LINK_FRA_TW1_UNDANGAN" target="_blank" class="doc-card">
+                        <div class="doc-icon-wrapper">📧</div>
+                        <div class="doc-content">
+                            <h3>Undangan</h3>
+                            <p>Surat undangan rapat FRA & KKPK Triwulan I</p>
+                        </div>
+                    </a>
+
+                    <a href="LINK_FRA_TW1_DAFTAR_HADIR" target="_blank" class="doc-card">
+                        <div class="doc-icon-wrapper">✅</div>
+                        <div class="doc-content">
+                            <h3>Daftar Hadir</h3>
+                            <p>Absensi peserta rapat Triwulan I</p>
+                        </div>
+                    </a>
+
+                    <a href="LINK_FRA_TW1_NOTULA" target="_blank" class="doc-card">
+                        <div class="doc-icon-wrapper">📝</div>
+                        <div class="doc-content">
+                            <h3>Notula</h3>
+                            <p>Catatan hasil rapat dan keputusan</p>
+                        </div>
+                    </a>
+
+                    <a href="LINK_FRA_TW1_DOK_SUMBER" target="_blank" class="doc-card">
+                        <div class="doc-icon-wrapper">📄</div>
+                        <div class="doc-content">
+                            <h3>Dokumen Sumber</h3>
+                            <p>Referensi dan dokumen pendukung</p>
+                        </div>
+                    </a>
+
+                    <a href="LINK_FRA_TW1_TINDAK_LANJUT" target="_blank" class="doc-card">
+                        <div class="doc-icon-wrapper">🔄</div>
+                        <div class="doc-content">
+                            <h3>Tindak Lanjut TW Sebelumnya</h3>
+                            <p>Follow-up hasil periode sebelumnya</p>
+                        </div>
+                    </a>
+
+                    <a href="LINK_FRA_TW1_KK_CAPAIAN" target="_blank" class="doc-card">
+                        <div class="doc-icon-wrapper">📊</div>
+                        <div class="doc-content">
+                            <h3>Kertas Kerja Capaian Kinerja</h3>
+                            <p>Analisis detail pencapaian kinerja</p>
+                        </div>
+                    </a>
+
+                    <a href="LINK_FRA_TW1_KK_NOTULA" target="_blank" class="doc-card">
+                        <div class="doc-icon-wrapper">📋</div>
+                        <div class="doc-content">
+                            <h3>Kertas Kerja Notula</h3>
+                            <p>Detail dokumentasi rapat lengkap</p>
+                        </div>
+                    </a>
+
+                    <a href="LINK_FRA_TW1_DOK_LAIN" target="_blank" class="doc-card">
+                        <div class="doc-icon-wrapper">📁</div>
+                        <div class="doc-content">
+                            <h3>Dokumen Lainnya</h3>
+                            <p>File pendukung dan lampiran tambahan</p>
+                        </div>
+                    </a>
+                </div>
+            </div>
+
+            <!-- FRA TW2 -->
+            <div id="page-fra-tw2" class="content-page">
+                <div class="page-header">
+                    <div class="page-banner">
+                        <img src="https://images.unsplash.com/photo-1553877522-43269d4ea984?w=1200&q=80" alt="FRA">
+                    </div>
+                    <h1 class="page-title">FRA & <span class="highlight">KKPK</span></h1>
+                    <p class="page-description">Formulir Rencana Aksi dan Kartu Kendali Pencapaian Kinerja - Monitoring pencapaian target strategis per triwulan dengan dokumentasi lengkap</p>
+                </div>
+
+                <h2 class="section-title">📅 Triwulan II (April - Juni 2026)</h2>
+
+                <div class="doc-grid">
+                    <a href="LINK_FRA_TW2_UNDANGAN" target="_blank" class="doc-card">
+                        <div class="doc-icon-wrapper">📧</div>
+                        <div class="doc-content">
+                            <h3>Undangan</h3>
+                            <p>Surat undangan rapat FRA & KKPK Triwulan II</p>
+                        </div>
+                    </a>
+
+                    <a href="LINK_FRA_TW2_DAFTAR_HADIR" target="_blank" class="doc-card">
+                        <div class="doc-icon-wrapper">✅</div>
+                        <div class="doc-content">
+                            <h3>Daftar Hadir</h3>
+                            <p>Absensi peserta rapat Triwulan II</p>
+                        </div>
+                    </a>
+
+                    <a href="LINK_FRA_TW2_NOTULA" target="_blank" class="doc-card">
+                        <div class="doc-icon-wrapper">📝</div>
+                        <div class="doc-content">
+                            <h3>Notula</h3>
+                            <p>Catatan hasil rapat dan keputusan</p>
+                        </div>
+                    </a>
+
+                    <a href="LINK_FRA_TW2_DOK_SUMBER" target="_blank" class="doc-card">
+                        <div class="doc-icon-wrapper">📄</div>
+                        <div class="doc-content">
+                            <h3>Dokumen Sumber</h3>
+                            <p>Referensi dan dokumen pendukung</p>
+                        </div>
+                    </a>
+
+                    <a href="LINK_FRA_TW2_TINDAK_LANJUT" target="_blank" class="doc-card">
+                        <div class="doc-icon-wrapper">🔄</div>
+                        <div class="doc-content">
+                            <h3>Tindak Lanjut TW I</h3>
+                            <p>Follow-up hasil Triwulan I</p>
+                        </div>
+                    </a>
+
+                    <a href="LINK_FRA_TW2_KK_CAPAIAN" target="_blank" class="doc-card">
+                        <div class="doc-icon-wrapper">📊</div>
+                        <div class="doc-content">
+                            <h3>Kertas Kerja Capaian Kinerja</h3>
+                            <p>Analisis detail pencapaian kinerja</p>
+                        </div>
+                    </a>
+
+                    <a href="LINK_FRA_TW2_KK_NOTULA" target="_blank" class="doc-card">
+                        <div class="doc-icon-wrapper">📋</div>
+                        <div class="doc-content">
+                            <h3>Kertas Kerja Notula</h3>
+                            <p>Detail dokumentasi rapat lengkap</p>
+                        </div>
+                    </a>
+
+                    <a href="LINK_FRA_TW2_DOK_LAIN" target="_blank" class="doc-card">
+                        <div class="doc-icon-wrapper">📁</div>
+                        <div class="doc-content">
+                            <h3>Dokumen Lainnya</h3>
+                            <p>File pendukung dan lampiran tambahan</p>
+                        </div>
+                    </a>
+                </div>
+            </div>
+
+            <!-- FRA TW3 -->
+            <div id="page-fra-tw3" class="content-page">
+                <div class="page-header">
+                    <div class="page-banner">
+                        <img src="https://images.unsplash.com/photo-1553877522-43269d4ea984?w=1200&q=80" alt="FRA">
+                    </div>
+                    <h1 class="page-title">FRA & <span class="highlight">KKPK</span></h1>
+                    <p class="page-description">Formulir Rencana Aksi dan Kartu Kendali Pencapaian Kinerja - Monitoring pencapaian target strategis per triwulan dengan dokumentasi lengkap</p>
+                </div>
+
+                <h2 class="section-title">📅 Triwulan III (Juli - September 2026)</h2>
+
+                <div class="doc-grid">
+                    <a href="LINK_FRA_TW3_UNDANGAN" target="_blank" class="doc-card">
+                        <div class="doc-icon-wrapper">📧</div>
+                        <div class="doc-content">
+                            <h3>Undangan</h3>
+                            <p>Surat undangan rapat FRA & KKPK Triwulan III</p>
+                        </div>
+                    </a>
+
+                    <a href="LINK_FRA_TW3_DAFTAR_HADIR" target="_blank" class="doc-card">
+                        <div class="doc-icon-wrapper">✅</div>
+                        <div class="doc-content">
+                            <h3>Daftar Hadir</h3>
+                            <p>Absensi peserta rapat Triwulan III</p>
+                        </div>
+                    </a>
+
+                    <a href="LINK_FRA_TW3_NOTULA" target="_blank" class="doc-card">
+                        <div class="doc-icon-wrapper">📝</div>
+                        <div class="doc-content">
+                            <h3>Notula</h3>
+                            <p>Catatan hasil rapat dan keputusan</p>
+                        </div>
+                    </a>
+
+                    <a href="LINK_FRA_TW3_DOK_SUMBER" target="_blank" class="doc-card">
+                        <div class="doc-icon-wrapper">📄</div>
+                        <div class="doc-content">
+                            <h3>Dokumen Sumber</h3>
+                            <p>Referensi dan dokumen pendukung</p>
+                        </div>
+                    </a>
+
+                    <a href="LINK_FRA_TW3_TINDAK_LANJUT" target="_blank" class="doc-card">
+                        <div class="doc-icon-wrapper">🔄</div>
+                        <div class="doc-content">
+                            <h3>Tindak Lanjut TW II</h3>
+                            <p>Follow-up hasil Triwulan II</p>
+                        </div>
+                    </a>
+
+                    <a href="LINK_FRA_TW3_KK_CAPAIAN" target="_blank" class="doc-card">
+                        <div class="doc-icon-wrapper">📊</div>
+                        <div class="doc-content">
+                            <h3>Kertas Kerja Capaian Kinerja</h3>
+                            <p>Analisis detail pencapaian kinerja</p>
+                        </div>
+                    </a>
+
+                    <a href="LINK_FRA_TW3_KK_NOTULA" target="_blank" class="doc-card">
+                        <div class="doc-icon-wrapper">📋</div>
+                        <div class="doc-content">
+                            <h3>Kertas Kerja Notula</h3>
+                            <p>Detail dokumentasi rapat lengkap</p>
+                        </div>
+                    </a>
+
+                    <a href="LINK_FRA_TW3_DOK_LAIN" target="_blank" class="doc-card">
+                        <div class="doc-icon-wrapper">📁</div>
+                        <div class="doc-content">
+                            <h3>Dokumen Lainnya</h3>
+                            <p>File pendukung dan lampiran tambahan</p>
+                        </div>
+                    </a>
+                </div>
+            </div>
+
+            <!-- FRA TW4 -->
+            <div id="page-fra-tw4" class="content-page">
+                <div class="page-header">
+                    <div class="page-banner">
+                        <img src="https://images.unsplash.com/photo-1553877522-43269d4ea984?w=1200&q=80" alt="FRA">
+                    </div>
+                    <h1 class="page-title">FRA & <span class="highlight">KKPK</span></h1>
+                    <p class="page-description">Formulir Rencana Aksi dan Kartu Kendali Pencapaian Kinerja - Monitoring pencapaian target strategis per triwulan dengan dokumentasi lengkap</p>
+                </div>
+
+                <h2 class="section-title">📅 Triwulan IV (Oktober - Desember 2026)</h2>
+
+                <div class="doc-grid">
+                    <a href="LINK_FRA_TW4_UNDANGAN" target="_blank" class="doc-card">
+                        <div class="doc-icon-wrapper">📧</div>
+                        <div class="doc-content">
+                            <h3>Undangan</h3>
+                            <p>Surat undangan rapat FRA & KKPK Triwulan IV</p>
+                        </div>
+                    </a>
+
+                    <a href="LINK_FRA_TW4_DAFTAR_HADIR" target="_blank" class="doc-card">
+                        <div class="doc-icon-wrapper">✅</div>
+                        <div class="doc-content">
+                            <h3>Daftar Hadir</h3>
+                            <p>Absensi peserta rapat Triwulan IV</p>
+                        </div>
+                    </a>
+
+                    <a href="LINK_FRA_TW4_NOTULA" target="_blank" class="doc-card">
+                        <div class="doc-icon-wrapper">📝</div>
+                        <div class="doc-content">
+                            <h3>Notula</h3>
+                            <p>Catatan hasil rapat dan keputusan</p>
+                        </div>
+                    </a>
+
+                    <a href="LINK_FRA_TW4_DOK_SUMBER" target="_blank" class="doc-card">
+                        <div class="doc-icon-wrapper">📄</div>
+                        <div class="doc-content">
+                            <h3>Dokumen Sumber</h3>
+                            <p>Referensi dan dokumen pendukung</p>
+                        </div>
+                    </a>
+
+                    <a href="LINK_FRA_TW4_TINDAK_LANJUT" target="_blank" class="doc-card">
+                        <div class="doc-icon-wrapper">🔄</div>
+                        <div class="doc-content">
+                            <h3>Tindak Lanjut TW III</h3>
+                            <p>Follow-up hasil Triwulan III</p>
+                        </div>
+                    </a>
+
+                    <a href="LINK_FRA_TW4_KK_CAPAIAN" target="_blank" class="doc-card">
+                        <div class="doc-icon-wrapper">📊</div>
+                        <div class="doc-content">
+                            <h3>Kertas Kerja Capaian Kinerja</h3>
+                            <p>Analisis detail pencapaian kinerja</p>
+                        </div>
+                    </a>
+
+                    <a href="LINK_FRA_TW4_KK_NOTULA" target="_blank" class="doc-card">
+                        <div class="doc-icon-wrapper">📋</div>
+                        <div class="doc-content">
+                            <h3>Kertas Kerja Notula</h3>
+                            <p>Detail dokumentasi rapat lengkap</p>
+                        </div>
+                    </a>
+
+                    <a href="LINK_FRA_TW4_DOK_LAIN" target="_blank" class="doc-card">
+                        <div class="doc-icon-wrapper">📁</div>
+                        <div class="doc-content">
+                            <h3>Dokumen Lainnya</h3>
+                            <p>File pendukung dan lampiran tambahan</p>
+                        </div>
+                    </a>
+                </div>
+            </div>
+
+            <!-- CAPAIAN TW1 -->
+            <div id="page-capaian-tw1" class="content-page">
+                <div class="page-header">
+                    <div class="page-banner">
+                        <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=1200&q=80" alt="Capaian">
+                    </div>
+                    <h1 class="page-title">Capaian <span class="highlight">Kinerja</span></h1>
+                    <p class="page-description">Laporan komprehensif pencapaian kinerja organisasi berdasarkan indikator yang telah ditetapkan</p>
+                </div>
+
+                <h2 class="section-title">📅 Triwulan I (Januari - Maret 2026)</h2>
+
+                <div class="doc-grid">
+                    <a href="LINK_CAPAIAN_TW1" target="_blank" class="doc-card">
+                        <div class="doc-icon-wrapper">📊</div>
+                        <div class="doc-content">
+                            <h3>Dokumen Capaian Kinerja Triwulan I</h3>
+                            <p>Laporan lengkap pencapaian kinerja Januari - Maret 2026</p>
+                        </div>
+                    </a>
+                </div>
+            </div>
+
+            <!-- CAPAIAN TW2 -->
+            <div id="page-capaian-tw2" class="content-page">
+                <div class="page-header">
+                    <div class="page-banner">
+                        <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=1200&q=80" alt="Capaian">
+                    </div>
+                    <h1 class="page-title">Capaian <span class="highlight">Kinerja</span></h1>
+                    <p class="page-description">Laporan komprehensif pencapaian kinerja organisasi berdasarkan indikator yang telah ditetapkan</p>
+                </div>
+
+                <h2 class="section-title">📅 Triwulan II (April - Juni 2026)</h2>
+
+                <div class="doc-grid">
+                    <a href="LINK_CAPAIAN_TW2" target="_blank" class="doc-card">
+                        <div class="doc-icon-wrapper">📊</div>
+                        <div class="doc-content">
+                            <h3>Dokumen Capaian Kinerja Triwulan II</h3>
+                            <p>Laporan lengkap pencapaian kinerja April - Juni 2026</p>
+                        </div>
+                    </a>
+                </div>
+            </div>
+
+            <!-- CAPAIAN TW3 -->
+            <div id="page-capaian-tw3" class="content-page">
+                <div class="page-header">
+                    <div class="page-banner">
+                        <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=1200&q=80" alt="Capaian">
+                    </div>
+                    <h1 class="page-title">Capaian <span class="highlight">Kinerja</span></h1>
+                    <p class="page-description">Laporan komprehensif pencapaian kinerja organisasi berdasarkan indikator yang telah ditetapkan</p>
+                </div>
+
+                <h2 class="section-title">📅 Triwulan III (Juli - September 2026)</h2>
+
+                <div class="doc-grid">
+                    <a href="LINK_CAPAIAN_TW3" target="_blank" class="doc-card">
+                        <div class="doc-icon-wrapper">📊</div>
+                        <div class="doc-content">
+                            <h3>Dokumen Capaian Kinerja Triwulan III</h3>
+                            <p>Laporan lengkap pencapaian kinerja Juli - September 2026</p>
+                        </div>
+                    </a>
+                </div>
+            </div>
+
+            <!-- CAPAIAN TW4 -->
+            <div id="page-capaian-tw4" class="content-page">
+                <div class="page-header">
+                    <div class="page-banner">
+                        <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=1200&q=80" alt="Capaian">
+                    </div>
+                    <h1 class="page-title">Capaian <span class="highlight">Kinerja</span></h1>
+                    <p class="page-description">Laporan komprehensif pencapaian kinerja organisasi berdasarkan indikator yang telah ditetapkan</p>
+                </div>
+
+                <h2 class="section-title">📅 Triwulan IV (Oktober - Desember 2026)</h2>
+
+                <div class="doc-grid">
+                    <a href="LINK_CAPAIAN_TW4" target="_blank" class="doc-card">
+                        <div class="doc-icon-wrapper">📊</div>
+                        <div class="doc-content">
+                            <h3>Dokumen Capaian Kinerja Triwulan IV</h3>
+                            <p>Laporan lengkap pencapaian kinerja Oktober - Desember 2026</p>
+                        </div>
+                    </a>
+                </div>
+            </div>
+
+            <!-- PK 2024 -->
+            <div id="page-pk-2024" class="content-page">
+                <div class="page-header">
+                    <div class="page-banner">
+                        <img src="https://images.unsplash.com/photo-1450101499163-c8848c66ca85?w=1200&q=80" alt="PK">
+                    </div>
+                    <h1 class="page-title">Perjanjian <span class="highlight">Kinerja</span></h1>
+                    <p class="page-description">Dokumen komitmen pencapaian kinerja tahunan yang menjadi acuan pelaksanaan program kerja</p>
+                </div>
+
+                <h2 class="section-title">📅 Tahun 2024</h2>
+
+                <div class="doc-grid">
+                    <a href="LINK_PK_2024_UNDANGAN" target="_blank" class="doc-card">
+                        <div class="doc-icon-wrapper">📧</div>
+                        <div class="doc-content">
+                            <h3>Undangan</h3>
+                            <p>Surat undangan rapat Perjanjian Kinerja 2024</p>
+                        </div>
+                    </a>
+
+                    <a href="LINK_PK_2024_DAFTAR_HADIR" target="_blank" class="doc-card">
+                        <div class="doc-icon-wrapper">✅</div>
+                        <div class="doc-content">
+                            <h3>Daftar Hadir</h3>
+                            <p>Absensi peserta rapat tahun 2024</p>
+                        </div>
+                    </a>
+
+                    <a href="LINK_PK_2024_NOTULA" target="_blank" class="doc-card">
+                        <div class="doc-icon-wrapper">📝</div>
+                        <div class="doc-content">
+                            <h3>Notula</h3>
+                            <p>Catatan hasil rapat dan kesepakatan</p>
+                        </div>
+                    </a>
+
+                    <a href="LINK_PK_2024_DASAR_HITUNG" target="_blank" class="doc-card">
+                        <div class="doc-icon-wrapper">🧮</div>
+                        <div class="doc-content">
+                            <h3>Dasar Hitung</h3>
+                            <p>Kalkulasi dan metodologi target kinerja</p>
+                        </div>
+                    </a>
+                </div>
+            </div>
+
+            <!-- PK 2025 -->
+            <div id="page-pk-2025" class="content-page">
+                <div class="page-header">
+                    <div class="page-banner">
+                        <img src="https://images.unsplash.com/photo-1450101499163-c8848c66ca85?w=1200&q=80" alt="PK">
+                    </div>
+                    <h1 class="page-title">Perjanjian <span class="highlight">Kinerja</span></h1>
+                    <p class="page-description">Dokumen komitmen pencapaian kinerja tahunan yang menjadi acuan pelaksanaan program kerja</p>
+                </div>
+
+                <h2 class="section-title">📅 Tahun 2025</h2>
+
+                <div class="doc-grid">
+                    <a href="LINK_PK_2025_UNDANGAN" target="_blank" class="doc-card">
+                        <div class="doc-icon-wrapper">📧</div>
+                        <div class="doc-content">
+                            <h3>Undangan</h3>
+                            <p>Surat undangan rapat Perjanjian Kinerja 2025</p>
+                        </div>
+                    </a>
+
+                    <a href="LINK_PK_2025_DAFTAR_HADIR" target="_blank" class="doc-card">
+                        <div class="doc-icon-wrapper">✅</div>
+                        <div class="doc-content">
+                            <h3>Daftar Hadir</h3>
+                            <p>Absensi peserta rapat tahun 2025</p>
+                        </div>
+                    </a>
+
+                    <a href="LINK_PK_2025_NOTULA" target="_blank" class="doc-card">
+                        <div class="doc-icon-wrapper">📝</div>
+                        <div class="doc-content">
+                            <h3>Notula</h3>
+                            <p>Catatan hasil rapat dan kesepakatan</p>
+                        </div>
+                    </a>
+
+                    <a href="LINK_PK_2025_DASAR_HITUNG" target="_blank" class="doc-card">
+                        <div class="doc-icon-wrapper">🧮</div>
+                        <div class="doc-content">
+                            <h3>Dasar Hitung</h3>
+                            <p>Kalkulasi dan metodologi target kinerja</p>
+                        </div>
+                    </a>
+                </div>
+            </div>
+
+            <!-- PK 2026 -->
+            <div id="page-pk-2026" class="content-page">
+                <div class="page-header">
+                    <div class="page-banner">
+                        <img src="https://images.unsplash.com/photo-1450101499163-c8848c66ca85?w=1200&q=80" alt="PK">
+                    </div>
+                    <h1 class="page-title">Perjanjian <span class="highlight">Kinerja</span></h1>
+                    <p class="page-description">Dokumen komitmen pencapaian kinerja tahunan yang menjadi acuan pelaksanaan program kerja</p>
+                </div>
+
+                <h2 class="section-title">📅 Tahun 2026</h2>
+
+                <div class="doc-grid">
+                    <a href="LINK_PK_2026_UNDANGAN" target="_blank" class="doc-card">
+                        <div class="doc-icon-wrapper">📧</div>
+                        <div class="doc-content">
+                            <h3>Undangan</h3>
+                            <p>Surat undangan rapat Perjanjian Kinerja 2026</p>
+                        </div>
+                    </a>
+
+                    <a href="LINK_PK_2026_DAFTAR_HADIR" target="_blank" class="doc-card">
+                        <div class="doc-icon-wrapper">✅</div>
+                        <div class="doc-content">
+                            <h3>Daftar Hadir</h3>
+                            <p>Absensi peserta rapat tahun 2026</p>
+                        </div>
+                    </a>
+
+                    <a href="LINK_PK_2026_NOTULA" target="_blank" class="doc-card">
+                        <div class="doc-icon-wrapper">📝</div>
+                        <div class="doc-content">
+                            <h3>Notula</h3>
+                            <p>Catatan hasil rapat dan kesepakatan</p>
+                        </div>
+                    </a>
+
+                    <a href="LINK_PK_2026_DASAR_HITUNG" target="_blank" class="doc-card">
+                        <div class="doc-icon-wrapper">🧮</div>
+                        <div class="doc-content">
+                            <h3>Dasar Hitung</h3>
+                            <p>Kalkulasi dan metodologi target kinerja</p>
+                        </div>
+                    </a>
+                </div>
+            </div>
+
+            <!-- RENSTRA 2020 -->
+            <div id="page-renstra-2020" class="content-page">
+                <div class="page-header">
+                    <div class="page-banner">
+                        <img src="https://images.unsplash.com/photo-1507925921958-8a62f3d1a50d?w=1200&q=80" alt="Renstra">
+                    </div>
+                    <h1 class="page-title">Renstra <span class="highlight">2020-2024</span></h1>
+                    <p class="page-description">Rencana Strategis jangka menengah 5 tahunan yang menjadi panduan arah pembangunan statistik</p>
+                </div>
+
+                <h2 class="section-title">📅 Periode 2020-2024</h2>
+
+                <div class="doc-grid">
+                    <a href="LINK_RENSTRA_2020_DOK" target="_blank" class="doc-card">
+                        <div class="doc-icon-wrapper">📄</div>
+                        <div class="doc-content">
+                            <h3>Dokumen Renstra 2020-2024</h3>
+                            <p>Rencana strategis lengkap periode 2020-2024</p>
+                        </div>
+                    </a>
+
+                    <a href="LINK_RENSTRA_2020_REVIU_UNDANGAN" target="_blank" class="doc-card">
+                        <div class="doc-icon-wrapper">📧</div>
+                        <div class="doc-content">
+                            <h3>Reviu - Undangan</h3>
+                            <p>Surat undangan rapat review Renstra</p>
+                        </div>
+                    </a>
+
+                    <a href="LINK_RENSTRA_2020_REVIU_DAFTAR_HADIR" target="_blank" class="doc-card">
+                        <div class="doc-icon-wrapper">✅</div>
+                        <div class="doc-content">
+                            <h3>Reviu - Daftar Hadir</h3>
+                            <p>Absensi peserta rapat review</p>
+                        </div>
+                    </a>
+
+                    <a href="LINK_RENSTRA_2020_REVIU_NOTULA_DRAFT" target="_blank" class="doc-card">
+                        <div class="doc-icon-wrapper">📝</div>
+                        <div class="doc-content">
+                            <h3>Reviu - Notula (Draft)</h3>
+                            <p>Draft catatan hasil review Renstra</p>
+                        </div>
+                    </a>
+
+                    <a href="LINK_RENSTRA_2020_REVIU_NOTULA_FINAL" target="_blank" class="doc-card">
+                        <div class="doc-icon-wrapper">✅</div>
+                        <div class="doc-content">
+                            <h3>Reviu - Notula Final</h3>
+                            <p>Catatan final hasil review Renstra</p>
+                        </div>
+                    </a>
+                </div>
+            </div>
+
+            <!-- RENSTRA 2025 -->
+            <div id="page-renstra-2025" class="content-page">
+                <div class="page-header">
+                    <div class="page-banner">
+                        <img src="https://images.unsplash.com/photo-1507925921958-8a62f3d1a50d?w=1200&q=80" alt="Renstra">
+                    </div>
+                    <h1 class="page-title">Renstra <span class="highlight">2025-2029</span></h1>
+                    <p class="page-description">Rencana Strategis jangka menengah 5 tahunan yang menjadi panduan arah pembangunan statistik</p>
+                </div>
+
+                <h2 class="section-title">📅 Periode 2025-2029</h2>
+
+                <div class="doc-grid">
+                    <a href="LINK_RENSTRA_2025_DOK" target="_blank" class="doc-card">
+                        <div class="doc-icon-wrapper">📄</div>
+                        <div class="doc-content">
+                            <h3>Dokumen Renstra 2025-2029</h3>
+                            <p>Rencana strategis lengkap periode 2025-2029</p>
+                        </div>
+                    </a>
+
+                    <a href="LINK_RENSTRA_2025_REVIU_UNDANGAN" target="_blank" class="doc-card">
+                        <div class="doc-icon-wrapper">📧</div>
+                        <div class="doc-content">
+                            <h3>Reviu - Undangan</h3>
+                            <p>Surat undangan rapat review Renstra</p>
+                        </div>
+                    </a>
+
+                    <a href="LINK_RENSTRA_2025_REVIU_DAFTAR_HADIR" target="_blank" class="doc-card">
+                        <div class="doc-icon-wrapper">✅</div>
+                        <div class="doc-content">
+                            <h3>Reviu - Daftar Hadir</h3>
+                            <p>Absensi peserta rapat review</p>
+                        </div>
+                    </a>
+
+                    <a href="LINK_RENSTRA_2025_REVIU_NOTULA_DRAFT" target="_blank" class="doc-card">
+                        <div class="doc-icon-wrapper">📝</div>
+                        <div class="doc-content">
+                            <h3>Reviu - Notula (Draft)</h3>
+                            <p>Draft catatan hasil review Renstra</p>
+                        </div>
+                    </a>
+
+                    <a href="LINK_RENSTRA_2025_REVIU_NOTULA_FINAL" target="_blank" class="doc-card">
+                        <div class="doc-icon-wrapper">✅</div>
+                        <div class="doc-content">
+                            <h3>Reviu - Notula Final</h3>
+                            <p>Catatan final hasil review Renstra</p>
+                        </div>
+                    </a>
+                </div>
+            </div>
+
+            <!-- LAKIN 2023 -->
+            <div id="page-lakin-2023" class="content-page">
+                <div class="page-header">
+                    <div class="page-banner">
+                        <img src="https://images.unsplash.com/photo-1554224155-8d04cb21cd6c?w=1200&q=80" alt="LAKIN">
+                    </div>
+                    <h1 class="page-title">LAKIN <span class="highlight">2023</span></h1>
+                    <p class="page-description">Laporan Akuntabilitas Kinerja Instansi Pemerintah sebagai wujud pertanggungjawaban atas capaian kinerja tahunan</p>
+                </div>
+
+                <h2 class="section-title">📅 Tahun 2023</h2>
+
+                <div class="doc-grid">
+                    <a href="LINK_LAKIN_2023_DRAFT" target="_blank" class="doc-card">
+                        <div class="doc-icon-wrapper">📝</div>
+                        <div class="doc-content">
+                            <h3>Draft LAKIN 2023</h3>
+                            <p>Versi draft untuk review internal</p>
+                        </div>
+                    </a>
+
+                    <a href="LINK_LAKIN_2023_TEMPLATE" target="_blank" class="doc-card">
+                        <div class="doc-icon-wrapper">📄</div>
+                        <div class="doc-content">
+                            <h3>Template LAKIN 2023</h3>
+                            <p>Format standar penyusunan LAKIN</p>
+                        </div>
+                    </a>
+
+                    <a href="LINK_LAKIN_2023_UPLOAD" target="_blank" class="doc-card">
+                        <div class="doc-icon-wrapper">✅</div>
+                        <div class="doc-content">
+                            <h3>LAKIN 2023 (Upload)</h3>
+                            <p>Dokumen final yang telah diupload</p>
+                        </div>
+                    </a>
+                </div>
+            </div>
+
+            <!-- LAKIN 2024 -->
+            <div id="page-lakin-2024" class="content-page">
+                <div class="page-header">
+                    <div class="page-banner">
+                        <img src="https://images.unsplash.com/photo-1554224155-8d04cb21cd6c?w=1200&q=80" alt="LAKIN">
+                    </div>
+                    <h1 class="page-title">LAKIN <span class="highlight">2024</span></h1>
+                    <p class="page-description">Laporan Akuntabilitas Kinerja Instansi Pemerintah sebagai wujud pertanggungjawaban atas capaian kinerja tahunan</p>
+                </div>
+
+                <h2 class="section-title">📅 Tahun 2024</h2>
+
+                <div class="doc-grid">
+                    <a href="LINK_LAKIN_2024_DRAFT" target="_blank" class="doc-card">
+                        <div class="doc-icon-wrapper">📝</div>
+                        <div class="doc-content">
+                            <h3>Draft LAKIN 2024</h3>
+                            <p>Versi draft untuk review internal</p>
+                        </div>
+                    </a>
+
+                    <a href="LINK_LAKIN_2024_TEMPLATE" target="_blank" class="doc-card">
+                        <div class="doc-icon-wrapper">📄</div>
+                        <div class="doc-content">
+                            <h3>Template LAKIN 2024</h3>
+                            <p>Format standar penyusunan LAKIN</p>
+                        </div>
+                    </a>
+
+                    <a href="LINK_LAKIN_2024_UPLOAD" target="_blank" class="doc-card">
+                        <div class="doc-icon-wrapper">✅</div>
+                        <div class="doc-content">
+                            <h3>LAKIN 2024 (Upload)</h3>
+                            <p>Dokumen final yang telah diupload</p>
+                        </div>
+                    </a>
+                </div>
+            </div>
+
+            <!-- LAKIN 2025 -->
+            <div id="page-lakin-2025" class="content-page">
+                <div class="page-header">
+                    <div class="page-banner">
+                        <img src="https://images.unsplash.com/photo-1554224155-8d04cb21cd6c?w=1200&q=80" alt="LAKIN">
+                    </div>
+                    <h1 class="page-title">LAKIN <span class="highlight">2025</span></h1>
+                    <p class="page-description">Laporan Akuntabilitas Kinerja Instansi Pemerintah sebagai wujud pertanggungjawaban atas capaian kinerja tahunan</p>
+                </div>
+
+                <h2 class="section-title">📅 Tahun 2025</h2>
+
+                <div class="doc-grid">
+                    <a href="LINK_LAKIN_2025_DRAFT" target="_blank" class="doc-card">
+                        <div class="doc-icon-wrapper">📝</div>
+                        <div class="doc-content">
+                            <h3>Draft LAKIN 2025</h3>
+                            <p>Versi draft untuk review internal</p>
+                        </div>
+                    </a>
+
+                    <a href="LINK_LAKIN_2025_TEMPLATE" target="_blank" class="doc-card">
+                        <div class="doc-icon-wrapper">📄</div>
+                        <div class="doc-content">
+                            <h3>Template LAKIN 2025</h3>
+                            <p>Format standar penyusunan LAKIN</p>
+                        </div>
+                    </a>
+
+                    <a href="LINK_LAKIN_2025_UPLOAD" target="_blank" class="doc-card">
+                        <div class="doc-icon-wrapper">✅</div>
+                        <div class="doc-content">
+                            <h3>LAKIN 2025 (Upload)</h3>
+                            <p>Dokumen final yang telah diupload</p>
+                        </div>
+                    </a>
+                </div>
+            </div>
+
+            <!-- LAKIN 2026 -->
+            <div id="page-lakin-2026" class="content-page">
+                <div class="page-header">
+                    <div class="page-banner">
+                        <img src="https://images.unsplash.com/photo-1554224155-8d04cb21cd6c?w=1200&q=80" alt="LAKIN">
+                    </div>
+                    <h1 class="page-title">LAKIN <span class="highlight">2026</span></h1>
+                    <p class="page-description">Laporan Akuntabilitas Kinerja Instansi Pemerintah sebagai wujud pertanggungjawaban atas capaian kinerja tahunan</p>
+                </div>
+
+                <h2 class="section-title">📅 Tahun 2026</h2>
+
+                <div class="doc-grid">
+                    <a href="LINK_LAKIN_2026_DRAFT" target="_blank" class="doc-card">
+                        <div class="doc-icon-wrapper">📝</div>
+                        <div class="doc-content">
+                            <h3>Draft LAKIN 2026</h3>
+                            <p>Versi draft untuk review internal</p>
+                        </div>
+                    </a>
+
+                    <a href="LINK_LAKIN_2026_TEMPLATE" target="_blank" class="doc-card">
+                        <div class="doc-icon-wrapper">📄</div>
+                        <div class="doc-content">
+                            <h3>Template LAKIN 2026</h3>
+                            <p>Format standar penyusunan LAKIN</p>
+                        </div>
+                    </a>
+
+                    <a href="LINK_LAKIN_2026_UPLOAD" target="_blank" class="doc-card">
+                        <div class="doc-icon-wrapper">✅</div>
+                        <div class="doc-content">
+                            <h3>LAKIN 2026 (Upload)</h3>
+                            <p>Dokumen final yang telah diupload</p>
+                        </div>
+                    </a>
+                </div>
+            </div>
+
+            <!-- ANGGARAN TW1 -->
+            <div id="page-anggaran-tw1" class="content-page">
+                <div class="page-header">
+                    <div class="page-banner">
+                        <img src="https://images.unsplash.com/photo-1579621970563-ebec7560ff3e?w=1200&q=80" alt="Anggaran">
+                    </div>
+                    <h1 class="page-title">KK <span class="highlight">Anggaran</span></h1>
+                    <p class="page-description">Kartu Kendali monitoring pelaksanaan dan realisasi anggaran secara berkala dan terukur</p>
+                </div>
+
+                <h2 class="section-title">📅 Triwulan I (Januari - Maret 2026)</h2>
+
+                <div class="doc-grid">
+                    <a href="LINK_KK_TW1" target="_blank" class="doc-card">
+                        <div class="doc-icon-wrapper">📊</div>
+                        <div class="doc-content">
+                            <h3>KK Anggaran Triwulan I</h3>
+                            <p>Monitoring dan realisasi anggaran Januari - Maret 2026</p>
+                        </div>
+                    </a>
+                </div>
+            </div>
+
+            <!-- ANGGARAN TW2 -->
+            <div id="page-anggaran-tw2" class="content-page">
+                <div class="page-header">
+                    <div class="page-banner">
+                        <img src="https://images.unsplash.com/photo-1579621970563-ebec7560ff3e?w=1200&q=80" alt="Anggaran">
+                    </div>
+                    <h1 class="page-title">KK <span class="highlight">Anggaran</span></h1>
+                    <p class="page-description">Kartu Kendali monitoring pelaksanaan dan realisasi anggaran secara berkala dan terukur</p>
+                </div>
+
+                <h2 class="section-title">📅 Triwulan II (April - Juni 2026)</h2>
+
+                <div class="doc-grid">
+                    <a href="LINK_KK_TW2" target="_blank" class="doc-card">
+                        <div class="doc-icon-wrapper">📊</div>
+                        <div class="doc-content">
+                            <h3>KK Anggaran Triwulan II</h3>
+                            <p>Monitoring dan realisasi anggaran April - Juni 2026</p>
+                        </div>
+                    </a>
+                </div>
+            </div>
+
+            <!-- ANGGARAN TW3 -->
+            <div id="page-anggaran-tw3" class="content-page">
+                <div class="page-header">
+                    <div class="page-banner">
+                        <img src="https://images.unsplash.com/photo-1579621970563-ebec7560ff3e?w=1200&q=80" alt="Anggaran">
+                    </div>
+                    <h1 class="page-title">KK <span class="highlight">Anggaran</span></h1>
+                    <p class="page-description">Kartu Kendali monitoring pelaksanaan dan realisasi anggaran secara berkala dan terukur</p>
+                </div>
+
+                <h2 class="section-title">📅 Triwulan III (Juli - September 2026)</h2>
+
+                <div class="doc-grid">
+                    <a href="LINK_KK_TW3" target="_blank" class="doc-card">
+                        <div class="doc-icon-wrapper">📊</div>
+                        <div class="doc-content">
+                            <h3>KK Anggaran Triwulan III</h3>
+                            <p>Monitoring dan realisasi anggaran Juli - September 2026</p>
+                        </div>
+                    </a>
+                </div>
+            </div>
+
+            <!-- ANGGARAN TW4 -->
+            <div id="page-anggaran-tw4" class="content-page">
+                <div class="page-header">
+                    <div class="page-banner">
+                        <img src="https://images.unsplash.com/photo-1579621970563-ebec7560ff3e?w=1200&q=80" alt="Anggaran">
+                    </div>
+                    <h1 class="page-title">KK <span class="highlight">Anggaran</span></h1>
+                    <p class="page-description">Kartu Kendali monitoring pelaksanaan dan realisasi anggaran secara berkala dan terukur</p>
+                </div>
+
+                <h2 class="section-title">📅 Triwulan IV (Oktober - Desember 2026)</h2>
+
+                <div class="doc-grid">
+                    <a href="LINK_KK_TW4" target="_blank" class="doc-card">
+                        <div class="doc-icon-wrapper">📊</div>
+                        <div class="doc-content">
+                            <h3>KK Anggaran Triwulan IV</h3>
+                            <p>Monitoring dan realisasi anggaran Oktober - Desember 2026</p>
+                        </div>
+                    </a>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        // Toggle submenu
+        function toggleSubmenu(element) {
+            const menuItem = element.parentElement;
+            const wasOpen = menuItem.classList.contains('open');
+            
+            // Close all menus
+            document.querySelectorAll('.menu-item').forEach(item => {
+                item.classList.remove('open');
+            });
+            
+            // Remove active from all main menu links
+            document.querySelectorAll('.menu-link').forEach(link => {
+                link.classList.remove('active');
+            });
+            
+            // Open current menu if it wasn't open
+            if (!wasOpen) {
+                menuItem.classList.add('open');
+                element.classList.add('active');
+            }
+        }
+
+        // Show page
+        function showPage(pageId) {
+            // Hide all pages
+            document.querySelectorAll('.content-page').forEach(page => {
+                page.classList.remove('active');
+            });
+
+            // Show selected page
+            document.getElementById(`page-${pageId}`).classList.add('active');
+
+            // Update active submenu item
+            document.querySelectorAll('.submenu-item').forEach(item => {
+                item.classList.remove('active');
+            });
+            event.currentTarget.classList.add('active');
+
+            // Scroll to top
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Show home
+        function showHome() {
+            // Hide all pages
+            document.querySelectorAll('.content-page').forEach(page => {
+                page.classList.remove('active');
+            });
+
+            // Show home page
+            document.getElementById('page-home').classList.add('active');
+
+            // Close all submenus
+            document.querySelectorAll('.menu-item').forEach(item => {
+                item.classList.remove('open');
+            });
+
+            // Remove active from all menu links
+            document.querySelectorAll('.menu-link').forEach(link => {
+                link.classList.remove('active');
+            });
+
+            // Set home as active
+            document.querySelector('.menu-item:first-child .menu-link').classList.add('active');
+
+            // Scroll to top
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+    </script>
+</body>
+</html>
